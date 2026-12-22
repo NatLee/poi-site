@@ -25,16 +25,6 @@ The demo content is a landing page for [poi](https://github.com/poooi/poi), a Ka
   <img src="docs/images/mobile-menu.jpg" width="250" alt="The phone menu slid in from the right">
 </p>
 
-<details>
-<summary>The whole page</summary>
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/images/full-page-dark.jpg">
-  <img src="docs/images/full-page.jpg" width="640" alt="The full demo page: hero, framed screenshot with keyword pills, two cards, a feature list, a call-to-action panel and the footer">
-</picture>
-
-</details>
-
 ## What you get
 
 - **One config file.** Typed and commented, so your editor autocompletes it and the build stops on typos.
@@ -51,174 +41,25 @@ The demo content is a landing page for [poi](https://github.com/poooi/poi), a Ka
 
 ## Quick start
 
-You need [Node.js](https://nodejs.org) 22.13 or newer (24 LTS recommended).
-
-1. Get a copy: click **Use this template** on GitHub, or clone it:
-
-   ```bash
-   git clone https://github.com/NatLee/poi-site.git my-site
-   cd my-site
-   ```
-
-2. Install and start the dev server:
-
-   ```bash
-   npm ci
-   npm run dev
-   ```
-
-   Open the address it prints (<http://localhost:5173/poi-site/>). The page reloads as you save.
-
-3. Open `src/site.config.ts` and start replacing the poi content with yours. The checklist under
-   [Swap out the demo content](#swap-out-the-demo-content) lists everything that has to go.
-
-## Make it yours
-
-Put your images, icons and sounds in `public/`, then point the config at them with paths like
-`images/banner.png`. The base path for GitHub Pages is added for you.
-
-Change the name, tagline and buttons:
-
-```ts
-hero: {
-  title: 'Acme Rocket',
-  tagline: 'Gets you to orbit before lunch.',
-  actions: [
-    { label: 'Download', href: 'https://github.com/acme/rocket/releases', variant: 'solid' },
-    { label: 'Docs', href: '#features' },
-  ],
-  background: { image: 'images/launch.jpg', pattern: 'images/texture.svg', color: '#1e1b4b', dim: 0.7 },
-},
-```
-
-Add a section: drop another entry into `sections`. Icons come from [Lucide](https://lucide.dev/icons);
-import the ones you use at the top of the config.
-
-```ts
-import { Rocket } from 'lucide-react';
-
-sections: [
-  // …
-  {
-    type: 'features',
-    id: 'why',
-    title: 'Why Acme',
-    items: [
-      { title: 'Fast', text: 'Very.', icon: Rocket, action: { label: 'Benchmarks', href: 'https://example.com' } },
-    ],
-  },
-  { type: 'cta', id: 'start', title: 'Ready?', actions: [{ label: 'Get started', href: '#top', variant: 'solid' }] },
-],
-```
-
-Section types: `showcase`, `cards`, `features` and `cta`. Each `id` becomes an anchor, so `#why` links
-scroll to it. To add a new type, add it to the `Section` union in [`src/types.ts`](src/types.ts), write a
-component in `src/sections/`, and add a `case` in [`SectionView.tsx`](src/sections/SectionView.tsx).
-
-Other things you can change in the config:
-
-| Setting | What it does |
-|---|---|
-| `meta` | Tab title, description, favicon, language, link-preview image, and the public `url` (its path is where the build expects to be served) |
-| `theme.primary` | Main colour: solid buttons, links, highlights, focus rings, the glow. Button text picks black or white for contrast, and links get a darker shade on white when needed |
-| `theme.accents` | Feature icon tile colours, used in turn |
-| `hero.background` | Photo, texture tile, dark base colour (also used by the call-to-action panel), how much to darken the photo, and whether it stays still while scrolling |
-| `theme.defaultMode`, `theme.toggle` | First-visit colour mode (`system`, `light`, `dark`) and whether to show the switch |
-| `nav` | Header links |
-| `sound` | The header sound button. Delete it to hide the button |
-| `forkRibbon` | The corner ribbon. Delete it to hide the ribbon |
-| `footer` | Icon links, copyright, small print (`note`) and a credit link |
-| `labels` | Words for the page's own controls (skip link, menu buttons, colour-mode names, screen-reader text). English unless you set them, e.g. for a `zh-Hant` site |
-
-Every field is described in [`src/types.ts`](src/types.ts); hover over a field in your editor to see it.
-`npm test` also checks the config: it fails when a file is missing from `public/`, an `#anchor` has no
-section, or a colour is not a hex value.
-
-The typeface is Plus Jakarta Sans. To change it, swap the `@fontsource-variable/…` import and the
-`--font-sans` line in [`src/index.css`](src/index.css).
-
-### Swap out the demo content
-
-The poi name, logo, screenshots and sound are only here as a demo (see [Credits & licenses](#credits--licenses)).
-Before you publish your own site, replace or delete:
-
-- [ ] `public/images/banner.png`: hero background photo
-- [ ] `public/images/header.png`: hero logo (or remove `hero.logo` to show `hero.title` as text)
-- [ ] `public/images/pic01.png`: the big screenshot
-- [ ] `public/images/poi.png`: favicon, header logo and card images
-- [ ] `public/POI.mp3`: the header sound (or remove `sound`)
-- [ ] every text and link in `src/site.config.ts`, including `meta.url`, `forkRibbon` and `footer.note`
-- [ ] the screenshots in `docs/images/` and this README
-
-`public/images/texture.svg` (the dot texture) is part of the template, so you can keep it.
-`npm test` tells you if the config still points at a file you deleted.
-
-## Commands
-
-| Command | What it does |
-|---|---|
-| `npm run dev` | Dev server with live reload |
-| `npm test` | Tests: config checks, page behaviour, accessibility |
-| `npm run lint` | ESLint |
-| `npm run typecheck` | TypeScript, no output files |
-| `npm run build` | Type-check, then build the site into `dist/` |
-| `npm run preview` | Serve `dist/` locally to try the production build |
-| `npm run check` | Lint, type-check, test and build in one go |
-
-## Deploy to GitHub Pages
-
-1. Push your copy to GitHub.
-2. In the repository, open **Settings → Pages** and set **Source** to **GitHub Actions**.
-3. Push to the repository's default branch. The [deploy workflow](.github/workflows/deploy.yml) lints,
-   tests, builds and publishes. The site appears at `https://<you>.github.io/<repo>/`.
-
-The workflow reads the right base path from GitHub, so a copy named `my-site` is served from `/my-site/`
-and a `<you>.github.io` repository or a custom domain from `/`, without editing anything.
-
-Locally (`npm run dev`, `npm run build`), the base path is the path of `meta.url` in the config:
-`https://you.github.io/my-site/` builds for `/my-site/`, and no `meta.url` builds for `/`.
-To build for another place, set `BASE_PATH`:
+You need [Node.js](https://nodejs.org) 22.13 or newer. Click **Use this template** on GitHub, or clone it:
 
 ```bash
-BASE_PATH=/ npm run build        # site at the root of a domain
-BASE_PATH=/docs/ npm run build   # site under /docs/
+git clone https://github.com/NatLee/poi-site.git my-site
+cd my-site
+npm ci
+npm run dev
 ```
 
-In Git Bash on Windows, put `MSYS_NO_PATHCONV=1` in front, or Git Bash rewrites `/` into a Windows path.
+Open the address it prints, then start replacing the poi content in `src/site.config.ts` with yours. The
+[customising guide](docs/customize.md) has a checklist of everything that has to go.
 
-## Project layout
+## Documentation
 
-```text
-.
-├── public/               # Images and sounds used by the config, copied as-is
-├── src/
-│   ├── site.config.ts    # ← all the content: edit this
-│   ├── types.ts          # What each config field means
-│   ├── sections/         # Hero, Showcase, CardGrid, FeatureGrid, CallToAction, Footer
-│   ├── components/       # Header, MobileMenu, buttons, links, colour-mode switch, …
-│   ├── hooks/            # Colour mode, sound, "scrolled past the hero"
-│   └── lib/              # Small helpers (paths, colours, <head> tags, brand icons)
-├── docs/images/          # Screenshots for this README
-├── index.html            # Page shell; <head> is filled in from the config at build time
-├── LICENSE               # MIT, for the code (not the poi images and sound)
-└── .github/workflows/    # CI for pull requests, deploy to Pages
-```
-
-## History
-
-This started in 2016 as a static page built from a free HTML template, with jQuery and Font Awesome.
-In 2026 it was rebuilt as this React + Tailwind template with a design of its own; every section, link,
-image, the sound and the header and menu behaviour were carried over. The old static version is in the
-git history (commit `86338c8`).
-
-<details>
-<summary>Before and after the redesign</summary>
-
-<img src="docs/images/before-after-desktop.jpg" width="720" alt="Full desktop page before (white boxes on grey, salmon band) and after (dark hero with glow, framed screenshot, cards, feature list, dark call-to-action panel)">
-
-<img src="docs/images/before-after-mobile.jpg" width="720" alt="The phone layout before and after, in light and dark mode">
-
-</details>
+| Page | What's in it |
+|---|---|
+| [Make it yours](docs/customize.md) | Every setting, swapping out the demo content |
+| [Commands and deployment](docs/development.md) | npm scripts, GitHub Pages, project layout |
+| [History](docs/history.md) | The 2016 page this started as, before and after |
 
 ## Credits & licenses
 
@@ -228,6 +69,6 @@ git history (commit `86338c8`).
   `pic01.png`, `poi.png`, `public/POI.mp3`, and the screenshots in `docs/images/`) belong to the
   [poooi](https://github.com/poooi) team and are used here with their permission. They are **not** covered
   by the MIT license. If you reuse the template, replace them with your own
-  (see [Swap out the demo content](#swap-out-the-demo-content)).
+  (see [Swap out the demo content](docs/customize.md#swap-out-the-demo-content)).
 - Icons: [Lucide](https://lucide.dev) (ISC). GitHub mark from [Simple Icons](https://simpleicons.org) (CC0).
 - Font: [Plus Jakarta Sans](https://github.com/tokotype/PlusJakartaSans) (SIL Open Font License), via Fontsource.
